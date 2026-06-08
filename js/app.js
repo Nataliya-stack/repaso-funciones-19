@@ -18,28 +18,30 @@ const ordenarAscYDesc = (arrayNumeros) => {
 
 btnOrdenar.addEventListener("click", () => {
     const valorInput = inputOrdenado.value;
+    let textoHTML = ""; 
 
     if (valorInput.trim() === "") {
-        resultadoOrdenado.textContent = "Por favor, ingrese números.";
-        return;
+        textoHTML = "Por favor, ingrese números.";
+    } else {
+        const arrayOriginal = valorInput.split(/[\s,]+/).filter(Boolean).map(Number);
+
+        if (arrayOriginal.some(isNaN)) {
+            textoHTML = "Error: utilice solo números.";
+        } else {
+            const objetoResultado = ordenarAscYDesc(arrayOriginal);
+            const textoAsc = objetoResultado.asc.join(", ");
+            const textoDesc = objetoResultado.desc.join(", ");
+
+            textoHTML = `
+                <strong>Asc:</strong> ${textoAsc || "Ninguno"} <br>
+                <strong>Desc:</strong> ${textoDesc || "Ninguno"}
+            `;
+        }
     }
 
-    const arrayOriginal = valorInput.split(/[\s,]+/).filter(Boolean).map(Number);
-
-    if (arrayOriginal.some(isNaN)) {
-        resultadoOrdenado.textContent = "Error: utilice solo números.";
-        return;
-    }
-
-    const objetoResultado = ordenarAscYDesc(arrayOriginal);
-    const textoAsc = objetoResultado.asc.join(", ");
-    const textoDesc = objetoResultado.desc.join(", ");
-
-    resultadoOrdenado.innerHTML = `
-        <strong>Asc:</strong> ${textoAsc || "Ninguno"} <br>
-        <strong>Desc:</strong> ${textoDesc || "Ninguno"}
-    `;
+    resultadoOrdenado.innerHTML = textoHTML;
 
     inputOrdenado.value = "";
     inputOrdenado.focus();
 });
+
